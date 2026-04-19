@@ -1,0 +1,1968 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ôn từ khóa — Reading</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --surface: #1a2332;
+      --border: #2d3a4d;
+      --text: #e8edf4;
+      --muted: #8b9cb3;
+      --accent: #3d9cff;
+      --accent-dim: rgba(61, 156, 255, 0.15);
+      --ok: #3ecf8e;
+      --bad: #ff6b6b;
+      --radius: 12px;
+      --font: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--font);
+      background: radial-gradient(ellipse 120% 80% at 50% -20%, #1a2a3d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 1.25rem;
+    }
+    .wrap {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin: 0 0 0.35rem;
+      letter-spacing: -0.02em;
+    }
+    .sub {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .progress {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 1rem;
+    }
+    .bar {
+      height: 4px;
+      background: var(--border);
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+    .bar > i {
+      display: block;
+      height: 100%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width 0.25s ease;
+    }
+    .q-num {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+    .question {
+      font-size: 1.05rem;
+      margin-bottom: 0.65rem;
+      line-height: 1.55;
+    }
+    .q-prompt {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin: 0 0 1.1rem;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    button.opt {
+      appearance: none;
+      font: inherit;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    button.opt:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+    button.opt:disabled {
+      cursor: default;
+      opacity: 0.95;
+    }
+    button.opt.correct {
+      border-color: var(--ok);
+      background: rgba(62, 207, 142, 0.12);
+    }
+    button.opt.wrong {
+      border-color: var(--bad);
+      background: rgba(255, 107, 107, 0.1);
+    }
+    .actions {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .actions.center {
+      justify-content: center;
+    }
+    .btn {
+      font: inherit;
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 500;
+    }
+    .btn:hover {
+      filter: brightness(1.08);
+    }
+    .result {
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    .result strong {
+      font-size: 2rem;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .list-ref {
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.82rem;
+      color: var(--muted);
+      max-height: 240px;
+      overflow-y: auto;
+    }
+    .list-ref ol {
+      margin: 0.5rem 0 0;
+      padding-left: 1.25rem;
+    }
+    .list-ref li {
+      margin-bottom: 0.25rem;
+    }
+    .topic-banner {
+      padding: 0.75rem 1rem;
+      margin: -0.25rem 0 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: 0.88rem;
+    }
+    .topic-banner span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.35rem;
+    }
+    .topic-banner strong {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .topic-banner-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+    .topic-banner-inner > div:first-child {
+      min-width: 0;
+    }
+    .btn-compact {
+      padding: 0.4rem 0.65rem;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+    .list-ref .topic-line {
+      color: var(--text);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .topic-picker {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .topic-pick {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      text-align: left;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      cursor: pointer;
+      font: inherit;
+      width: 100%;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .topic-pick:hover {
+      border-color: var(--accent);
+    }
+    .topic-pick.selected {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+    }
+    .topic-pick .tp-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .topic-pick .tp-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .pick-hint {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 0.75rem;
+    }
+    .marathon-block-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.55rem;
+      margin-bottom: 0.75rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .marathon-block-row label {
+      font-weight: 500;
+      color: var(--text);
+    }
+    .marathon-block-row select {
+      font: inherit;
+      padding: 0.45rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      max-width: min(100%, 20rem);
+      cursor: pointer;
+    }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Trắc nghiệm từ khóa</h1>
+    <p class="sub">Chọn <strong>chủ đề</strong> → đọc gợi ý → chọn đúng cụm trong bài. Ba đáp án sai lấy <strong>ngoài</strong> mọi danh sách từ khóa.</p>
+
+    <div id="screen-start" class="card">
+      <p class="pick-hint">Chọn một chủ đề rồi nhấn <strong>Bắt đầu</strong>, hoặc <strong>nhấp đúp</strong> vào chủ đề để vào làm bài luôn.</p>
+      <div class="topic-picker" id="topic-picker"></div>
+      <p style="margin: 0 0 1rem;"><strong id="total-count">11</strong> từ khóa trong chủ đề này. Mỗi lượt ôn hết danh sách (thứ tự câu ngẫu nhiên).</p>
+      <p class="pick-hint" style="margin-bottom: 0.65rem;"><strong>10 đề liên tục:</strong> chọn <strong>chuỗi</strong> (vd. 1–10, 11–20), làm lần lượt các chủ đề trong chuỗi, không dừng giữa các đề; cuối chuỗi có tổng kết. (Chuỗi cuối có thể ít hơn 10 đề nếu danh sách không chia hết.)</p>
+      <div class="marathon-block-row">
+        <label for="marathon-block-select">Chuỗi marathon</label>
+        <select id="marathon-block-select" aria-label="Chọn chuỗi chủ đề cho marathon"></select>
+      </div>
+      <div class="actions" style="margin-top: 0;">
+        <button type="button" class="btn primary" id="btn-start">Bắt đầu</button>
+        <button type="button" class="btn primary" id="btn-start-marathon" title="Làm các chủ đề trong chuỗi đã chọn, bỏ qua màn kết quả giữa các đề">10 đề liên tục</button>
+      </div>
+    </div>
+
+    <div id="screen-quiz" class="card hidden">
+      <div class="topic-banner" id="topic-quiz">
+        <div class="topic-banner-inner">
+          <div>
+            <span>Chủ đề</span>
+            <strong id="topic-quiz-text"></strong>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.45rem; justify-content: flex-end;">
+            <button type="button" class="btn btn-compact hidden" id="btn-exit-marathon" title="Dừng chuỗi và quay lại màn chọn chủ đề">Thoát chuỗi</button>
+            <button type="button" class="btn btn-compact" id="btn-restart-topic" title="Làm lại từ câu 1, giữ nguyên chủ đề đang chọn">Làm lại topic</button>
+          </div>
+        </div>
+      </div>
+      <div class="progress">
+        <span>Câu <span id="cur">1</span> / <span id="max">10</span></span>
+        <span class="hidden" id="marathon-quiz-row" style="color: var(--accent);">Chuỗi <span id="marathon-cur">1</span>/<span id="marathon-total">10</span></span>
+        <span>Đúng: <span id="score">0</span></span>
+      </div>
+      <div class="bar"><i id="bar-fill" style="width: 0%"></i></div>
+      <div class="q-num">Gợi ý</div>
+      <p class="question" id="q-hint"></p>
+      <p class="q-prompt">Chọn cụm tiếng Anh khớp gợi ý — <strong>chỉ một</strong> đáp án thuộc danh sách ôn chủ đề này; ba đáp án còn lại không nằm trong bất kỳ danh sách nào.</p>
+      <div class="options" id="options"></div>
+      <div class="actions hidden" id="next-row">
+        <button type="button" class="btn primary" id="btn-next">Câu tiếp</button>
+      </div>
+    </div>
+
+    <div id="screen-result" class="card hidden">
+      <div class="result">
+        <strong id="final-pct">0%</strong>
+        <span id="final-msg">Hoàn thành.</span>
+      </div>
+      <div class="actions center">
+        <button type="button" class="btn" id="btn-other-topic">Chủ đề khác</button>
+        <button type="button" class="btn primary hidden" id="btn-next-topic" title="Làm chủ đề kế tiếp trong danh sách">Đề tiếp theo</button>
+        <button type="button" class="btn primary" id="btn-again">Làm lại topic</button>
+      </div>
+      <div class="list-ref">
+        <div>Tham khảo</div>
+        <div class="topic-line" id="ref-topic"></div>
+        <div style="margin-bottom: 0.35rem;" id="ref-list-label">Từ khóa:</div>
+        <ol id="ref-list"></ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var TOPICS = [
+        {
+          label: "Chủ đề 1",
+          topicLine: "There are two basic",
+          items: [
+            { text: "There different", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "huge", hint: "Rất lớn." },
+            { text: "They cover", hint: "Chúng bao phủ… (cụm dở)." },
+            { text: "spreading into", hint: "Lan vào…" },
+            { text: "Alberta", hint: "Tỉnh Alberta (Canada)." },
+            { text: "unusual", hint: "Bất thường." },
+            { text: "Their flow", hint: "Dòng chảy của chúng." },
+            { text: "Glacier", hint: "Sông băng (viết hoa như đề)." },
+            { text: "slight", hint: "Nhẹ, nhỏ (mức độ)." },
+            { text: "ice caps", hint: "Mũ băng." },
+            { text: "ice sheets", hint: "Tảng băng." }
+          ]
+        },
+        {
+          label: "American Jazz",
+          topicLine: "American Jazz",
+          items: [
+            { text: "Jazz in general", hint: "Jazz nói chung… (cụm dở)." },
+            { text: "mixture", hint: "Sự pha trộn." },
+            { text: "Playing a varied", hint: "Chơi nhiều… (cụm dở)." },
+            { text: "The first type", hint: "Loại đầu tiên…" },
+            { text: "scott  joplin's", hint: "Scott Joplin (giữ nguyên văn đề)." },
+            { text: "money", hint: "Tiền." },
+            { text: "steady", hint: "Đều đặn." },
+            { text: "500 compositions", hint: "500 tác phẩm." },
+            { text: "the name of a", hint: "Tên của một… (cụm dở)." },
+            { text: "the life of", hint: "Cuộc đời của… (cụm dở)." }
+          ]
+        },
+        {
+          label: "Millions of people",
+          topicLine: "Millions of people",
+          items: [
+            { text: "They make them", hint: "Họ làm chúng… (cụm trong đề)." },
+            { text: "The smallest", hint: "Nhỏ nhất (cụm trong đề)." },
+            { text: "method", hint: "Phương pháp." },
+            { text: "obviously", hint: "Hiển nhiên." },
+            { text: "widespread", hint: "Phổ biến." },
+            { text: "cause some", hint: "Gây ra một số…" },
+            { text: "had a problem", hint: "Đã có vấn đề…" },
+            { text: "their invisible", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "keep of mobile", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "technological", hint: "Công nghệ." }
+          ]
+        },
+        {
+          label: "Reality television",
+          topicLine: "Reality television",
+          items: [
+            { text: "They want to", hint: "Họ muốn… (cụm dở)." },
+            { text: "Have been", hint: "Đã… (viết hoa như đề)." },
+            { text: "Have produced", hint: "Đã sản xuất…" },
+            { text: "the name is", hint: "Tên là…" },
+            { text: "it shows", hint: "Nó cho thấy…" },
+            { text: "is more likely", hint: "có khả năng hơn…" },
+            { text: "for special", hint: "Cho… đặc biệt (cụm dở)." },
+            { text: "to create", hint: "Để tạo…" },
+            { text: "thinks the term", hint: "Cho rằng thuật ngữ…" },
+            { text: "are theatre", hint: "là kịch / sân khấu." }
+          ]
+        },
+        {
+          label: "The development of jazz",
+          topicLine: "The development of jazz",
+          items: [
+            { text: "what are the differences", hint: "Câu hỏi so sánh… (cụm dở)." },
+            { text: "ragtime", hint: "Nhạc ragtime." },
+            { text: "creating musical", hint: "Tạo… âm nhạc (cụm dở)." },
+            { text: "provide solo", hint: "Cung cấp độc tấu…" },
+            { text: "rock/", hint: "rock/… (cụm trong đề)." },
+            { text: "'hot' or 'swing'", hint: "Hai kiểu jazz (nguyên văn đề)." },
+            { text: "purposely", hint: "Cố ý." },
+            { text: "Plain", hint: "Giản dị (viết hoa như đề)." },
+            { text: "improvisation", hint: "Improvisation." },
+            { text: "dividing the", hint: "Chia… (cụm dở)." }
+          ]
+        },
+        {
+          label: "The healing power",
+          topicLine: "The healing power",
+          items: [
+            { text: "to outline", hint: "Để nêu… (cụm dở)." },
+            { text: "revival", hint: "Sự hồi sinh." },
+            { text: "the soldiers has", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "blowfly", hint: "Ruồi xanh / ấu trùng." },
+            { text: "consume", hint: "Tiêu thụ." },
+            { text: "grow", hint: "Lớn lên." },
+            { text: "change", hint: "Thay đổi." },
+            { text: "maggots", hint: "Ấu trùng." },
+            { text: "maggots come", hint: "Ấu trùng đến…" },
+            { text: "maggots therapy", hint: "Liệu pháp ấu trùng (cụm trong đề)." }
+          ]
+        },
+        {
+          label: "They are many theories",
+          topicLine: "They are many theories",
+          items: [
+            { text: "the origins of", hint: "Nguồn gốc của… (cụm dở)." },
+            { text: "human", hint: "Con người / loài người." },
+            { text: "the connection", hint: "Mối liên hệ…" },
+            { text: "magic", hint: "Phép thuật." },
+            { text: "substantial", hint: "Đáng kể." },
+            { text: "performance", hint: "Biểu diễn." },
+            { text: "ritual has a", hint: "Nghi lễ có… (cụm dở)." },
+            { text: "no one really", hint: "Không ai thực sự…" },
+            { text: "paragraph 3", hint: "Đoạn 3." }
+          ]
+        },
+        {
+          label: "Birds that feed in",
+          topicLine: "Birds that feed in",
+          items: [
+            { text: "why some species", hint: "Tại sao một số loài…" },
+            { text: "retain", hint: "Giữ lại." },
+            { text: "digging tunnels", hint: "Đào đường hầm…" },
+            { text: "intensified", hint: "Gia tăng." },
+            { text: "nest together", hint: "Làm tổ cùng nhau…" },
+            { text: "feed", hint: "Kiếm ăn." },
+            { text: "the lesser-not", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "negated", hint: "Bị phủ nhận." },
+            { text: "several", hint: "Một vài." },
+            { text: "groups are", hint: "Các nhóm là…" }
+          ]
+        },
+        {
+          label: "Cities develop as",
+          topicLine: "Cities develop as",
+          items: [
+            { text: "the importance", hint: "Tầm quan trọng…" },
+            { text: "resourcefulness", hint: "Sự tận dụng khéo léo." },
+            { text: "site", hint: "Địa điểm." },
+            { text: "long –term", hint: "Dài hạn (giữ nguyên văn đề)." },
+            { text: "flat terrain", hint: "Địa hình bằng." },
+            { text: "qualities", hint: "Phẩm chất." },
+            { text: "define a term", hint: "Định nghĩa thuật ngữ…" },
+            { text: "age", hint: "Thời đại." },
+            { text: "alternate", hint: "Luân phiên." },
+            { text: "account", hint: "Giải thích." }
+          ]
+        },
+        {
+          label: "Basic to any",
+          topicLine: "Basic to any",
+          items: [
+            { text: "Canadian", hint: "Người Canada / thuộc Canada." },
+            { text: "accelerating", hint: "Tăng tốc." },
+            { text: "the birth", hint: "Tỷ suất sinh… (cụm dở)." },
+            { text: "tendency", hint: "Xu hướng." },
+            { text: "maximum", hint: "Tối đa." },
+            { text: "1966", hint: "Năm 1966." },
+            { text: "people getting", hint: "Người ta… (cụm dở)." },
+            { text: "families were", hint: "Gia đình đã…" },
+            { text: "population ware", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "preceding", hint: "Trước đó." }
+          ]
+        },
+        {
+          label: "Most people can",
+          topicLine: "Most people can",
+          items: [
+            { text: "they are filtered", hint: "Chúng bị lọc…" },
+            { text: "passes", hint: "Vượt qua." },
+            { text: "maintenance", hint: "Bảo trì (cụm trong đề)." },
+            { text: "to  provide a", hint: "Để cung cấp một… (giữ nguyên văn đề)." },
+            { text: "by organizing", hint: "Bằng cách sắp xếp…" },
+            { text: "ineffective in the", hint: "Không hiệu quả trong…" },
+            { text: "information", hint: "Thông tin." },
+            { text: "complex", hint: "Phức tạp." },
+            { text: "multiple", hint: "Nhiều… (cụm dở)." },
+            { text: "clues", hint: "Manh mối." }
+          ]
+        },
+        {
+          label: "During the seventeenth",
+          topicLine: "During the seventeenth",
+          items: [
+            { text: "the place of", hint: "Vị trí của…" },
+            { text: "written at that", hint: "Được viết lúc đó…" },
+            { text: "even the", hint: "Ngay cả…" },
+            { text: "full of praise", hint: "Đầy lời khen." },
+            { text: "authors", hint: "Tác giả." },
+            { text: "the sources of", hint: "Nguồn của…" },
+            { text: "letters from a", hint: "Thư từ một…" },
+            { text: "they provided", hint: "Họ đã cung cấp…" },
+            { text: "politicianas", hint: "Chính khách (giữ nguyên văn đề)." },
+            { text: "typical", hint: "Điển hình." }
+          ]
+        },
+        {
+          label: "A number of factor",
+          topicLine: "A number of factor",
+          items: [
+            { text: "the connection", hint: "Mối liên hệ…" },
+            { text: "the tone of", hint: "Giọng điệu của…" },
+            { text: "interpersonal", hint: "Giữa người với người." },
+            { text: "obtained", hint: "Đạt được." },
+            { text: "As examples of", hint: "Làm ví dụ cho…" },
+            { text: "personality", hint: "Tính cách." },
+            { text: "shyness", hint: "Nhút nhát." },
+            { text: "severely", hint: "Nghiêm trọng." },
+            { text: "indicated", hint: "Cho thấy." },
+            { text: "anger", hint: "Giận dữ." }
+          ]
+        },
+        {
+          label: "Before the mid-nineteenth",
+          topicLine: "Before the mid-nineteenth",
+          items: [
+            { text: "intention that led", hint: "Ý định đã dẫn… (cụm trong đề)." },
+            { text: "a particular", hint: "Một… cụ thể (cụm dở)." },
+            { text: "Avoid", hint: "Tránh (cụm trong đề)." },
+            { text: "Available in", hint: "Có sẵn trong…" },
+            { text: "before 1980", hint: "Trước năm 1980." },
+            { text: "perishables", hint: "Đồ dễ hỏng." },
+            { text: "common place", hint: "Phổ biến (giữ nguyên văn đề)." },
+            { text: "decreased in", hint: "Giảm trong…" },
+            { text: "chemical additive", hint: "Phụ gia hóa học." },
+            { text: "tin cans and", hint: "Hộp thiếc và…" }
+          ]
+        },
+        {
+          label: "Long before they can",
+          topicLine: "Long before they can",
+          items: [
+            { text: "How babies", hint: "Em bé như thế nào…" },
+            { text: "to contract the", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "to illustrate that", hint: "Để minh họa rằng…" },
+            { text: "different", hint: "Khác biệt." },
+            { text: "observed", hint: "Được quan sát." },
+            { text: "mothers", hint: "Các bà mẹ." },
+            { text: "Giving all words", hint: "Nhấn mọi từ…" },
+            { text: "stress", hint: "Trọng âm." },
+            { text: "babies notice", hint: "Em bé nhận ra…" },
+            { text: "the enjoy the", hint: "Cụm trong đề (giữ nguyên văn)." }
+          ]
+        },
+        {
+          label: "It is estimated that",
+          topicLine: "It is estimated that",
+          items: [
+            { text: "species", hint: "Loài." },
+            { text: "eventually", hint: "Cuối cùng." },
+            { text: "the are no longer", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "introduction", hint: "Sự du nhập." },
+            { text: "death", hint: "Cái chết." },
+            { text: "to demonstrate", hint: "Để chứng minh…" },
+            { text: "extinction", hint: "Tuyệt chủng." },
+            { text: "scientific discover", hint: "Khám phá khoa học (giữ nguyên văn đề)." },
+            { text: "it may depend", hint: "Có thể phụ thuộc." },
+            { text: "225 Million year", hint: "225 triệu năm (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "The development of socalled",
+          topicLine: "The development of socalled",
+          items: [
+            { text: "how surgery", hint: "Phẫu thuật như thế nào…" },
+            { text: "endoscope", hint: "Ống nội soi." },
+            { text: "traditional", hint: "Truyền thống." },
+            { text: "the viewing", hint: "Công nghệ quan sát…" },
+            { text: "wished that", hint: "Ước rằng…" },
+            { text: "to check the", hint: "Để kiểm tra…" },
+            { text: "eight times", hint: "Tám lần…" },
+            { text: "the are equipped", hint: "Cụm trong đề (giữ nguyên văn)." },
+            { text: "allowing surgeons", hint: "Cho phép bác sĩ…" },
+            { text: "the surgeon", hint: "Bác sĩ phẫu thuật…" }
+          ]
+        },
+        {
+          label: "By far the most",
+          topicLine: "By far the most",
+          items: [
+            { text: "the European", hint: "Châu Âu…" },
+            { text: "preferred", hint: "Được ưa chuộng." },
+            { text: "a shortage of", hint: "Thiếu…" },
+            { text: "difitcult", hint: "Khó khăn (giữ nguyên văn đề)." },
+            { text: "long fibers", hint: "Sợi dài." },
+            { text: "most cotton", hint: "Hầu hết bông…" },
+            { text: "sharp increase", hint: "Tăng vọt." },
+            { text: "demonstrate the", hint: "Chứng minh…" },
+            { text: "not seen before", hint: "Chưa từng thấy." },
+            { text: "one of the", hint: "Một trong những…" }
+          ]
+        },
+        {
+          label: "Many Folk cures",
+          topicLine: "Many Folk cures",
+          items: [
+            { text: "the validity", hint: "Giá trị…" },
+            { text: "medicinal", hint: "Thuốc / dược." },
+            { text: "suspected", hint: "Bị nghi." },
+            { text: "disposef of", hint: "Vứt bỏ (giữ nguyên văn đề)." },
+            { text: "sugar promotes", hint: "Đường thúc đẩy…" },
+            { text: "catfish bodies", hint: "Thân cá trê." },
+            { text: "it produces mold", hint: "Nó tạo nấm mốc." },
+            { text: "untilisation", hint: "Sử dụng (giữ nguyên văn đề)." },
+            { text: "they cause blood", hint: "Chúng gây máu…" },
+            { text: "to advance", hint: "Để thúc đẩy…" }
+          ]
+        },
+        {
+          label: "We are descendants",
+          topicLine: "We are descendants",
+          items: [
+            { text: "polar ice caps", hint: "Mũ băng cực." },
+            { text: "the conditions", hint: "Các điều kiện…" },
+            { text: "A more diverse", hint: "Đa dạng hơn…" },
+            { text: "An increase", hint: "Sự gia tăng…" },
+            { text: "favorable", hint: "Thuận lợi." },
+            { text: "huge", hint: "Khổng lồ." },
+            { text: "did not take", hint: "Đã không diễn ra…" },
+            { text: "man's upsetting", hint: "Con người làm đảo lộn…" },
+            { text: "uninhabitable", hint: "Không thể ở được." },
+            { text: "the possibility", hint: "Khả năng…" }
+          ]
+        },
+        {
+          label: "Esperanto is what",
+          topicLine: "Esperanto is what",
+          items: [
+            { text: "one man's efforts", hint: "Nỗ lực của một người." },
+            { text: "to resolve cultural", hint: "Để giải quyết văn hóa…" },
+            { text: "hopeless", hint: "Vô vọng (cụm trong đề)." },
+            { text: "opening", hint: "Mở đầu." },
+            { text: "in 1907", hint: "Năm 1907 (theo bản đề)." },
+            { text: "It nerve took", hint: "Cụm trong đề (never — giữ nguyên văn)." },
+            { text: "highs", hint: "Đỉnh cao… (cụm dở)." },
+            { text: "the second", hint: "Cái thứ hai…" },
+            { text: "applied linguistics", hint: "Ngôn ngữ học ứng dụng." },
+            { text: "how current supporters of", hint: "Những người ủng hộ hiện nay… (cụm dở)." }
+          ]
+        },
+        {
+          label: "Perhaps it was",
+          topicLine: "Perhaps it was",
+          items: [
+            { text: "The Father of American Public", hint: "Cha đẻ giáo dục công cộng Mỹ…" },
+            { text: "He supported his family after his", hint: "Ông nuôi gia đình sau…" },
+            { text: "difficult times", hint: "Thời kỳ khó khăn." },
+            { text: "feeling sorry", hint: "Cảm thấy tiếc." },
+            { text: "The graded school system", hint: "Hệ thống trường phân cấp." },
+            { text: "required", hint: "Được yêu cầu." },
+            { text: "In twelve annual reports to the", hint: "Mười hai báo cáo hàng năm…" },
+            { text: "adopted by the nation as a model", hint: "Được cả nước lấy làm mô hình." },
+            { text: "Lyceums for adult education", hint: "Lyceum cho người lớn." },
+            { text: "Think in new way", hint: "Suy nghĩ theo cách mới (nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "Around the year 1500",
+          topicLine: "Around the year 1500",
+          items: [
+            { text: "the circumpolar environment of", hint: "Môi trường vòng cực…" },
+            { text: "region", hint: "Vùng." },
+            { text: "Tundra", hint: "Đài nguyên." },
+            { text: "8-9 months", hint: "8–9 tháng." },
+            { text: "soaked", hint: "Thấm ướt." },
+            { text: "difficul", hint: "Khó (giữ nguyên văn đề)." },
+            { text: "not flowing", hint: "Không chảy…" },
+            { text: "lack of supplies", hint: "Thiếu nhu yếu phẩm." },
+            { text: "Cement", hint: "Xi măng." },
+            { text: "Lines 27-29", hint: "Dòng 27–29 (theo đề)." }
+          ]
+        },
+        {
+          label: "Social parasitism",
+          topicLine: "Social parasitism",
+          items: [
+            { text: "Ants belong following to the", hint: "Cụm trong bài (nguyên văn)." },
+            { text: "Rear", hint: "Phía sau (viết hoa như đề)." },
+            { text: "Are social parasitism", hint: "Cụm trong bài (parasites — giữ nguyên văn đề)." },
+            { text: "Egg", hint: "Trứng (viết hoa như đề)." },
+            { text: "The Polyergus are heavily", hint: "Polyergus phụ thuộc nặng…" },
+            { text: "Raid another nest", hint: "Tấn công tổ khác." },
+            { text: "Dig", hint: "Đào (viết hoa như đề)." },
+            { text: "Enlist", hint: "Tuyển (viết hoa như đề)." },
+            { text: "The Polyergus anf and the", hint: "Cụm trong bài (and — giữ nguyên văn)." },
+            { text: "Dulotic species of", hint: "Loài dulotic của…" }
+          ]
+        },
+        {
+          label: "The Winterthur Nuseum",
+          topicLine: "The Winterthur Nuseum",
+          items: [
+            { text: "elements that make", hint: "Các yếu tố tạo nên…" },
+            { text: "specialheizing in", hint: "Cụm trong đề (specializing — giữ nguyên văn)." },
+            { text: "The impression", hint: "Ấn tượng (cụm ngắn)." },
+            { text: "Winterthur does not", hint: "Winterthur không…" },
+            { text: "Brought", hint: "Được mang đến (viết hoa như đề)." },
+            { text: "Winterthur", hint: "Tên bảo tàng." },
+            { text: "Evolving", hint: "Tiến hóa (viết hoa như đề)." },
+            { text: "Past onwership", hint: "Cụm trong bài (ownership — giữ nguyên văn)." },
+            { text: "The second paragrgh explain", hint: "Cụm trong bài (paragraph — giữ nguyên văn)." },
+            { text: "Line 13-16", hint: "Dòng 13–16 (Line số ít như đề)." }
+          ]
+        },
+        {
+          label: "The modern comic",
+          topicLine: "The modern comic",
+          items: [
+            { text: "Features of early comic", hint: "Đặc điểm truyện tranh đầu thời." },
+            { text: "They oned major", hint: "Cụm trong bài (owned — giữ nguyên văn)." },
+            { text: "They provided a break", hint: "Họ tạo khoảng nghỉ…" },
+            { text: "Hearst convinced", hint: "Hearst thuyết phục…" },
+            { text: "They Yellow kid", hint: "Cụm trong bài (The Yellow Kid — giữ nguyên văn)." },
+            { text: "appear in a chicago", hint: "Xuất hiện ở Chicago (chữ thường như đề)." },
+            { text: "Combine", hint: "Kết hợp (viết hoa như đề)." },
+            { text: "Model", hint: "Mô hình (viết hoa như đề)." },
+            { text: "Regular feature", hint: "Chuyên mục cố định." },
+            { text: "In the oder in which", hint: "Cụm trong bài (order — giữ nguyên văn)." }
+          ]
+        },
+        {
+          label: "Because the low latitudes",
+          topicLine: "Because the low latitudes",
+          items: [
+            { text: "is transformed and transported", hint: "Được biến đổi và vận chuyển…" },
+            { text: "The amount of heat", hint: "Lượng nhiệt." },
+            { text: "change", hint: "Thay đổi." },
+            { text: "To give an example", hint: "Để ví dụ…" },
+            { text: "in the tropics", hint: "Ở vùng nhiệt đới." },
+            { text: "gets stored as", hint: "Được tích trữ dưới dạng…" },
+            { text: "latent heat", hint: "Nhiệt ẩn." },
+            { text: "chiefly", hint: "Chủ yếu." },
+            { text: "dominant", hint: "Chi phối." },
+            { text: "atmosphere", hint: "Khí quyển." }
+          ]
+        },
+        {
+          label: "Tools and hand",
+          topicLine: "Tools and hand",
+          items: [
+            { text: "Australopithecus robustus' ancestors", hint: "Tổ tiên của Australopithecus robustus." },
+            { text: "numerous", hint: "Rất nhiều." },
+            { text: "Hand bones", hint: "Xương bàn tay." },
+            { text: "Features of Australopithecus robustus' hand", hint: "Đặc điểm bàn tay của loài này." },
+            { text: "build", hint: "Xây dựng; cấu trúc (động từ/danh từ)." },
+            { text: "displace", hint: "Thay thế, đẩy dịch." },
+            { text: "Homo habilis", hint: "Tên loài người cổ (Homo habilis)." },
+            { text: "Why they became extinct", hint: "Tại sao chúng tuyệt chủng." },
+            { text: "dependence on", hint: "Sự phụ thuộc vào…" }
+          ]
+        },
+        {
+          label: "After inventing dynamite, Swedish-",
+          topicLine: "After inventing dynamite, Swedish-",
+          items: [
+            { text: "predicted", hint: "Dự đoán." },
+            { text: "recognize worthwhile contributions to humanity", hint: "Công nhận đóng góp cho nhân loại…" },
+            { text: "science", hint: "Khoa học." },
+            { text: "ceremonies are held on December 10 to commemorate Nobel's invention", hint: "Lễ trao giải 10/12 (theo đề)." },
+            { text: "6", hint: "Số 6 (theo đề)." },
+            { text: "science", hint: "Khoa học (lần 2 trong đề)." },
+            { text: "valuable", hint: "Có giá trị." },
+            { text: "$9,000,000", hint: "Số tiền (theo đề)." },
+            { text: "Alfred Nobel made a lasting contribution to humanity", hint: "Nobel và đóng góp lâu dài (theo đề)." },
+            { text: "bequest", hint: "Di sản." }
+          ]
+        },
+        {
+          label: "It is commonly believed",
+          topicLine: "It is commonly believed",
+          items: [
+            { text: "Education and", hint: "Giáo dục và…" },
+            { text: "All of life", hint: "Cả cuộc đời…" },
+            { text: "limits", hint: "Giới hạn." },
+            { text: "unplanned", hint: "Không kế hoạch trước." },
+            { text: "an essential", hint: "Một điều thiết yếu…" },
+            { text: "slices of reality", hint: "Những lát cắt thực tại." },
+            { text: "the boundaries of", hint: "Ranh giới của…" },
+            { text: "Going to school", hint: "Đi học…" },
+            { text: "contrasting the", hint: "Đối chiếu…" },
+            { text: "Education is more", hint: "Giáo dục còn hơn…" }
+          ]
+        },
+        {
+          label: "women tk 20",
+          topicLine: "women tk 20",
+          items: [
+            { text: "British women didn't have the right to vote", hint: "Phụ nữ Anh chưa có quyền bầu cử… (cụm trong đề)." },
+            { text: "The difference in status between", hint: "Sự khác biệt địa vị giữa…" },
+            { text: "Pioneers in the fight for American", hint: "Người tiên phong đấu tranh (Mỹ)…" },
+            { text: "was not officraliy approved", hint: "Chưa được phê chuẩn (giữ nguyên văn đề)." },
+            { text: "The equal opportunities commission", hint: "Ủy ban cơ hội bình đẳng." },
+            { text: "the movement of feminism", hint: "Phong trào nữ quyền." },
+            { text: "an imaginary barrier", hint: "Rào cản tưởng tượng." },
+            { text: "British women now have much", hint: "Phụ nữ Anh giờ có nhiều…" },
+            { text: "woman in Britain and the US", hint: "Phụ nữ ở Anh và Mỹ (nguyên văn đề)." },
+            { text: "Feminism in Britair and the US", hint: "Nữ quyền ở Anh và Mỹ (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "A distinctively American",
+          topicLine: "A distinctively American",
+          items: [
+            { text: "Taken seriously", hint: "Được coi trọng." },
+            { text: "Their designs were based on", hint: "Thiết kế dựa trên… (cụm dở)." },
+            { text: "influenced the architecture of", hint: "Ảnh hưởng kiến trúc của…" },
+            { text: "southern plantations", hint: "Đồn điền miền Nam." },
+            { text: "A building should fit", hint: "Công trình nên phù hợp…" }
+          ]
+        },
+        {
+          label: "During the seventeenth…",
+          topicLine: "During the seventeenth",
+          items: [
+            { text: "the place of", hint: "Vị trí của…" },
+            { text: "written at that", hint: "Được viết lúc đó…" },
+            { text: "even the", hint: "Ngay cả…" },
+            { text: "full of praise", hint: "Đầy lời khen." },
+            { text: "authors", hint: "Tác giả." },
+            { text: "the sources of", hint: "Nguồn của…" },
+            { text: "letters from a", hint: "Thư từ một…" },
+            { text: "they provided", hint: "Họ đã cung cấp…" },
+            { text: "politicianas", hint: "Chính khách (giữ nguyên văn đề)." },
+            { text: "typical", hint: "Điển hình." }
+          ]
+        },
+        {
+          label: "The must be over 50.000",
+          topicLine: "The must be over 50.000",
+          items: [
+            { text: "spreading into the ocean", hint: "Lan ra đại dương." },
+            { text: "Alberta", hint: "Tỉnh Alberta (trùng từ chủ đề băng nếu có)." },
+            { text: "Unusual", hint: "Bất thường (viết hoa như đề)." },
+            { text: "Their flow", hint: "Dòng chảy của chúng." },
+            { text: "Glacier", hint: "Sông băng." }
+          ]
+        },
+        {
+          label: "Most food",
+          topicLine: "Most food",
+          items: [
+            { text: "Inventions that led", hint: "Những phát minh đã dẫn…" },
+            { text: "Particular time ò year", hint: "Thời điểm trong năm (giữ nguyên văn đề)." },
+            { text: "avoid", hint: "Tránh." },
+            { text: "available in limted quantities", hint: "Có sẵn số lượng hạn chế (giữ nguyên văn đề)." },
+            { text: "before 1890", hint: "Trước năm 1890." },
+            { text: "perishables", hint: "Đồ dễ hỏng." },
+            { text: "commomplace", hint: "Phổ biến (giữ nguyên văn đề)." },
+            { text: "decreased in number", hint: "Giảm về số lượng." },
+            { text: "chemical", hint: "Hóa chất." },
+            { text: "Tin cans and iceboxes helped", hint: "Hộp thiếc và tủ đá…" }
+          ]
+        },
+        {
+          label: "The Rice of Teotihuacan",
+          topicLine: "The Rice of Teotihuacan",
+          items: [
+            { text: "Several", hint: "Một vài." },
+            { text: "Clevemess", hint: "Thông minh (giữ nguyên văn đề)." },
+            { text: "A long period of volcanic", hint: "Thời kỳ dài núi lửa…" },
+            { text: "Its economy relied heavlly", hint: "Kinh tế phụ thuộc… (giữ nguyên văn đề)." },
+            { text: "A Well – exploited and readily", hint: "Được khai thác tốt…" },
+            { text: "some of the obsidian", hint: "Một phần đá obsidian." },
+            { text: "The pfosperty of the", hint: "Sự thịnh vượng của… (giữ nguyên văn đề)." },
+            { text: "illustrate how", hint: "Minh họa cách…" },
+            { text: "Option", hint: "Lựa chọn." },
+            { text: "the number", hint: "Con số / mục số." }
+          ]
+        },
+        {
+          label: "Televison show sound",
+          topicLine: "Television show sounds and…",
+          items: [
+            { text: "he is describing…", hint: "Ông ấy mô tả… (cụm dở như đề)." },
+            { text: "many shows", hint: "Nhiều chương trình." },
+            { text: "many american", hint: "Nhiều người Mỹ… (chữ thường như đề)." },
+            { text: "3840", hint: "Con số 3840." },
+            { text: "the 1939 worlds", hint: "Hội chợ thế giới 1939 (worlds như đề)." },
+            { text: "1953", hint: "Năm 1953." },
+            { text: "it did not have shound", hint: "Cụm trong bài (sound — giữ nguyên văn)." },
+            { text: "when did networks: 1965", hint: "Mạng từ khi nào: 1965." },
+            { text: "they were running tests", hint: "Họ đang chạy thử nghiệm." },
+            { text: "which of these events: world war", hint: "Sự kiện nào: thế chiến… (cụm trong đề)." }
+          ]
+        },
+        {
+          label: "As Chritmas evolved",
+          topicLine: "As Chritmas evolved",
+          items: [
+            { text: "Dutch settlers", hint: "Người định cư Hà Lan." },
+            { text: "Religious figure", hint: "Nhân vật tôn giáo." },
+            { text: "Natural qualities", hint: "Phẩm chất tự nhiên." },
+            { text: "Europe", hint: "Châu Âu." },
+            { text: "A jolly man", hint: "Ông già vui vẻ…" },
+            { text: "An elf …Saint Nicholas", hint: "Yêu tinh… Thánh Nicholas (nguyên văn đề)." },
+            { text: "The image of santa", hint: "Hình ảnh ông già Noel…" },
+            { text: "santa Claus was", hint: "Santa Claus đã / là…" },
+            { text: "Santa Claus…time", hint: "Thời gian Santa… (cụm dở)." },
+            { text: "Santa Claus was an imaginary", hint: "Santa là nhân vật tưởng tượng…" }
+          ]
+        },
+        {
+          label: "Thunderstorms, with their",
+          topicLine: "Thunderstorms, with their",
+          items: [
+            { text: "The development of …line", hint: "Sự hình thành đường… (cụm trong đề)." },
+            { text: "the greater …to occur", hint: "Lớn hơn… xảy ra (cụm trong đề)." },
+            { text: "An advancing thunderheads", hint: "Đầu dông đang tiến." },
+            { text: "the development of …super cells", hint: "Siêu bão hộp… (cụm trong đề)." },
+            { text: "methods", hint: "Phương pháp." },
+            { text: "Harmless", hint: "Vô hại." },
+            { text: "As a cluster", hint: "Thành cụm." },
+            { text: "Are of short", hint: "Ngắn… (giữ nguyên văn đề)." },
+            { text: "meteorology", hint: "Khí tượng học." }
+          ]
+        },
+        {
+          label: "The changing profile of a city",
+          topicLine: "The changing profile of a city",
+          items: [
+            { text: "The changing", hint: "Sự thay đổi… (cụm dở)." },
+            { text: "City borders", hint: "Ranh giới thành phố." },
+            { text: "It consists of at", hint: "Gồm ít nhất…" },
+            { text: "Making up", hint: "Cấu thành." },
+            { text: "City", hint: "Thành phố." },
+            { text: "1870", hint: "Năm 1870." },
+            { text: "8,000", hint: "8.000." },
+            { text: "1/3", hint: "Một phần ba." },
+            { text: "1950", hint: "Năm 1950." },
+            { text: "Persons", hint: "Người (số liệu)." }
+          ]
+        },
+        {
+          label: "Life originated in the early seas",
+          topicLine: "Life originated in the early seas",
+          items: [
+            { text: "radical", hint: "Mới mạnh; căn bản (tùy cột đề)." },
+            { text: "Removed", hint: "Đã gỡ bỏ." },
+            { text: "Cases", hint: "Trường hợp." },
+            { text: "Specimens", hint: "Mẫu vật." },
+            { text: "Trapped", hint: "Bị mắc kẹt." },
+            { text: "Vascular plants", hint: "Thực vật có mạch." },
+            { text: "New life forms …. Rate", hint: "Dạng sống mới… tốc độ (bảng trong đề)." },
+            { text: "the time estimate…was revied", hint: "Cụm trong bài (revised — giữ nguyên văn)." },
+            { text: "The evolution ….fife itself", hint: "Cụm trong bài (life — giữ nguyên văn)." }
+          ]
+        },
+        {
+          label: "Smogs: the oxdation of",
+          topicLine: "Smogs: the oxdation of…",
+          items: [
+            { text: "Poised", hint: "Sẵn sàng; cân bằng (tùy câu)." },
+            { text: "sitting ….occur", hint: "Cụm trong bảng (nguyên văn đề)." },
+            { text: "forced,,,pushed", hint: "Cụm trong bài (dấu phẩy như đề)." },
+            { text: "Hue …color", hint: "Sắc màu Hue… (bảng)." },
+            { text: "play a role in …serves a function in", hint: "Hai cụm song song trong bảng (nguyên văn tóm ý)." }
+          ]
+        },
+        {
+          label: "Brendan's best friend is Tip",
+          topicLine: "BRENDAN'S BEST FRIEND IS TIP",
+          items: [
+            { text: "Tip is one year older then Bren", hint: "Tip hơn Bren một tuổi (then như đề)." },
+            { text: "A dog", hint: "Một con chó." },
+            { text: "Paragraph 2", hint: "Đoạn 2." },
+            { text: "it is an important", hint: "Nó là một điều quan trọng…" },
+            { text: "How dog teacher children", hint: "Cụm trong bài (teaches — giữ nguyên văn)." },
+            { text: "It eventually makes children", hint: "Cuối cùng nó khiến trẻ…" },
+            { text: "They express the dog's mind", hint: "Chúng thể hiện tâm trí chó." },
+            { text: "Stroke", hint: "Vuốt ve; đột quỵ (tùy ngữ cảnh)." },
+            { text: "They cannot express", hint: "Chúng không thể biểu đạt…" },
+            { text: "Positive effects on", hint: "Tác dụng tích cực lên…" }
+          ]
+        },
+        {
+          label: "Brenda Ann Spencer",
+          topicLine: "Brenda Ann Spencer",
+          items: [
+            { text: "opposite", hint: "Đối diện…" },
+            { text: "2", hint: "Số 2." },
+            { text: "she detested Mondays", hint: "Cô ghét thứ Hai." },
+            { text: "reserved", hint: "Kín đáo." },
+            { text: "Brenda's father drank", hint: "Cha Brenda đã uống…" },
+            { text: "she grew up in broken", hint: "Lớn lên trong… tan vỡ." },
+            { text: "he gave her", hint: "Ông cho cô…" },
+            { text: "the suggestion that", hint: "Gợi ý rằng…" },
+            { text: "the shotting accident", hint: "Vụ nổ súng (giữ nguyên văn đề)." },
+            { text: "a story abt school and", hint: "Chuyện về trường… (abt = about)." }
+          ]
+        },
+        {
+          label: "There's one thing we can",
+          topicLine: "There's one thing we can",
+          items: [
+            { text: "It is the best", hint: "Tốt nhất…" },
+            { text: "recovery", hint: "Phục hồi." },
+            { text: "Paragraph 3", hint: "Đoạn 3." },
+            { text: "Abel tasman", hint: "Abel Tasman." },
+            { text: "Kaikoura", hint: "Kaikoura." },
+            { text: "They can taste wine", hint: "Họ có thể nếm rượu…" },
+            { text: "Kaikoura coast", hint: "Bờ biển Kaikoura." },
+            { text: "Magnificent", hint: "Tráng lệ." },
+            { text: "Waipara valley produces", hint: "Thung lũng Waipara sản xuất…" },
+            { text: "best places in", hint: "Nơi tốt nhất ở…" }
+          ]
+        },
+        {
+          label: "Potatoes were first grown",
+          topicLine: "POTATOES WERE FIRST GROWN",
+          items: [
+            { text: "Potatoes", hint: "Khoai tây." },
+            { text: "Smash", hint: "Nghiền; đập." },
+            { text: "They could be", hint: "Chúng có thể…" },
+            { text: "To give a reason", hint: "Để đưa lý do." },
+            { text: "Views about how", hint: "Quan điểm về cách…" },
+            { text: "Decay", hint: "Phân hủy, mục." },
+            { text: "They ate boiled", hint: "Họ ăn luộc…" },
+            { text: "Paragraph 3", hint: "Đoạn 3." },
+            { text: "They contain more", hint: "Chúng chứa nhiều hơn…" },
+            { text: "in the past,", hint: "Trong quá khứ,…" }
+          ]
+        },
+        {
+          label: "Flood is term used to",
+          topicLine: "FLOOD IS TERN USED TO",
+          items: [
+            { text: "Causes of foods", hint: "Cụm trong bài (floods — giữ nguyên văn)." },
+            { text: "Airplane crash", hint: "Rơi máy bay." },
+            { text: "Ploods", hint: "Cụm trong bài (floods — giữ nguyên văn)." },
+            { text: "Overall", hint: "Nhìn chung." },
+            { text: "It may result", hint: "Có thể dẫn đến…" },
+            { text: "I makes the level", hint: "Cụm trong bài (It makes — giữ nguyên văn)." },
+            { text: "IT there is a dam", hint: "Cụm trong bài (If/It — giữ nguyên văn)." },
+            { text: "A tidal wave", hint: "Sóng thần." },
+            { text: "Destroy everything on", hint: "Phá hủy mọi thứ trên…" },
+            { text: "Flooding can be", hint: "Lũ lụt có thể…" }
+          ]
+        },
+        {
+          label: "Baseball is sometimes called",
+          topicLine: "BASEBALL IS SOMETIMES COLLED",
+          items: [
+            { text: "is becoming", hint: "Đang trở thành…" },
+            { text: "It is included", hint: "Nó được gồm trong…" },
+            { text: "To prove that", hint: "Để chứng minh rằng…" },
+            { text: "Baseball fans stands", hint: "Khán đài người hâm mộ (ngữ pháp trong đề)." },
+            { text: "Mask", hint: "Mặt nạ." },
+            { text: "There are three", hint: "Có ba…" },
+            { text: "Score the most runs", hint: "Ghi nhiều điểm chạy nhất." },
+            { text: "The spend of the", hint: "Cụm trong bài (speed — giữ nguyên văn)." },
+            { text: "What happens during", hint: "Điều gì xảy ra trong…" },
+            { text: "A", hint: "Đáp án A / mục A (như đề)." }
+          ]
+        },
+        {
+          label: "First one (Pancake)",
+          topicLine: "First one",
+          items: [
+            { text: "A pancake", hint: "Một cái bánh pancake." },
+            { text: "Pancake day", hint: "Ngày pancake." },
+            { text: "Paragraph 1", hint: "Đoạn 1." },
+            { text: "Lens", hint: "Thấu kính / lens (tùy ngữ cảnh)." },
+            { text: "Crimes", hint: "Tội phạm." },
+            { text: "…", hint: "Ô trống trong đề (mục 6)." },
+            { text: "The pancakes bell", hint: "Chuông pancake…" },
+            { text: "Many Brita rất more than two pancakes on pancakes day", hint: "Câu lẫn tiếng Việt trong đề — giữ nguyên văn." },
+            { text: "The Bride eat more pancakes on the pancakes day", hint: "Cụm trong bài (Brits/Bride — giữ nguyên văn)." },
+            { text: "Pancake day", hint: "Ngày pancake (lặp)." }
+          ]
+        },
+        {
+          label: "A cup coffee",
+          topicLine: "A cup coffee",
+          items: [
+            { text: "Coffee", hint: "Cà phê." },
+            { text: "Aration reninsuler", hint: "Bán đảo Ả Rập (giữ nguyên văn đề)." },
+            { text: "Brazil", hint: "Brazil." },
+            { text: "Dealers", hint: "Người buôn bán." },
+            { text: "Paragraph 3", hint: "Đoạn 3." },
+            { text: "The coffee beans", hint: "Hạt cà phê." },
+            { text: "it is expensive to grow the coffee plants", hint: "Trồng cà phê tốn kém…" },
+            { text: "a comparsion between some", hint: "So sánh một số… (giữ nguyên văn đề)." },
+            { text: "coffe trees of the same tyoe produce", hint: "Cây cùng loại… (giữ nguyên văn đề)." },
+            { text: "the strory of coffee", hint: "Câu chuyện cà phê (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "People have found",
+          topicLine: "People have found",
+          items: [
+            { text: "Horrse back", hint: "Lưng ngựa (giữ nguyên văn đề)." },
+            { text: "Cell phone", hint: "Điện thoại di động." },
+            { text: "It was designed and developed by", hint: "Do… thiết kế (cụm dở)." },
+            { text: "The cannot be used in mary different locations", hint: "Không dùng được… (giữ nguyên văn đề)." },
+            { text: "Double", hint: "Gấp đôi." },
+            { text: "His competition at AT & T", hint: "Đối thủ ở AT&T." },
+            { text: "Motorola and Bell Laboratories worked together to", hint: "Hai hãng hợp tác để…" },
+            { text: "Expensive", hint: "Đắt." },
+            { text: "In 1977", hint: "Năm 1977." },
+            { text: "Over 60 million", hint: "Hơn 60 triệu…" }
+          ]
+        },
+        {
+          label: "Constellations",
+          topicLine: "Constellations",
+          items: [
+            { text: "people", hint: "Con người." },
+            { text: "paragraph 3", hint: "Đoạn 3." },
+            { text: "constellations were not favored", hint: "Chòm sao không được ưa…" },
+            { text: "to add a reason", hint: "Thêm lý do…" },
+            { text: "to predict the weather", hint: "Dự báo thời tiết." },
+            { text: "diffcuft", hint: "Khó (giữ nguyên văn đề)." },
+            { text: "the movement of the Eath", hint: "Chuyển động Trái Đất (giữ nguyên văn đề)." },
+            { text: "Winter", hint: "Mùa đông." },
+            { text: "They may not be as close", hint: "Chúng có thể không gần…" },
+            { text: "we may use other peoples", hint: "Ta có thể dùng… của người khác." }
+          ]
+        },
+        {
+          label: "Many people would like to learn",
+          topicLine: "Many people would like to learn",
+          items: [
+            { text: "Choosing a musical instrument to play", hint: "Chọn nhạc cụ để chơi…" },
+            { text: "saxophone", hint: "Kèn saxophone." },
+            { text: "piano", hint: "Đàn piano." },
+            { text: "you have less chance to play", hint: "Ít cơ hội chơi…" },
+            { text: "means you may need to cmpete", hint: "Có nghĩa là phải cạnh tranh… (giữ nguyên văn đề)." },
+            { text: "they allow people to practise", hint: "Cho phép luyện tập…" },
+            { text: "may cost a little or a large amount", hint: "Có thể rẻ hoặc rất đắt…" },
+            { text: "bought", hint: "Mua." },
+            { text: "help you to make a fight decision", hint: "Giúp quyết định (giữ nguyên văn đề)." },
+            { text: "giving advice", hint: "Đưa lời khuyên." }
+          ]
+        },
+        {
+          label: "The Olympic Games (1)",
+          topicLine: "The Olympic Games",
+          items: [
+            { text: "They can become rich by", hint: "Có thể giàu nhờ…" },
+            { text: "Jump high", hint: "Nhảy cao." },
+            { text: "He was the first champions of the ancient olympics", hint: "Nhà vô địch Olympic cổ đầu tiên (giữ nguyên văn đề)." },
+            { text: "consirt of five events", hint: "Gồm năm môn (giữ nguyên văn đề)." },
+            { text: "It drove people to push their body", hint: "Thúc đẩy cơ thể…" },
+            { text: "The decathlon", hint: "Mười môn phối hợp." },
+            { text: "They do the long jump before they do the disscus", hint: "Thứ tự môn… (giữ nguyên văn đề)." },
+            { text: "They are very busy", hint: "Họ rất bận." },
+            { text: "paragraph 3", hint: "Đoạn 3." },
+            { text: "Events of the decathon", hint: "Các môn decathlon (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "All mammals feed their young",
+          topicLine: "All mamals feed their young",
+          items: [
+            { text: "The care that", hint: "Sự chăm sóc mà…" },
+            { text: "emphasize the point", hint: "Nhấn mạnh ý." },
+            { text: "care for", hint: "Chăm sóc." },
+            { text: "it is most common", hint: "Phổ biến nhất…" },
+            { text: "supplying", hint: "Cung cấp." },
+            { text: "by locating their", hint: "Bằng cách định vị…" },
+            { text: "advantage", hint: "Lợi thế." },
+            { text: "young animal", hint: "Động vật con." },
+            { text: "the first become", hint: "Cụm trong bài (ngữ pháp trong đề)." },
+            { text: "protected", hint: "Được bảo vệ." }
+          ]
+        },
+        {
+          label: "In Finland teaching",
+          topicLine: "In Finland teaching",
+          items: [
+            { text: "they have more professional traing than", hint: "Đào tạo nghề nghiệp… (giữ nguyên văn đề)." },
+            { text: "decide what the students learn", hint: "Quyết định học sinh học gì." },
+            { text: "freedom", hint: "Tự do." },
+            { text: "a student individual need", hint: "Nhu cầu cá nhân học sinh." },
+            { text: "the teaching in Finland is personalized", hint: "Giảng dạy được cá nhân hóa…" },
+            { text: "avoid", hint: "Tránh." },
+            { text: "student should acquire multi disciplinary knowledge", hint: "Học sinh nên có kiến thức liên ngành…" },
+            { text: "finish children gererally strart to go to school", hint: "Trẻ Phần Lan đi học… (giữ nguyên văn đề)." },
+            { text: "admirable", hint: "Đáng ngưỡng mộ." },
+            { text: "A", hint: "Đáp án A." }
+          ]
+        },
+        {
+          label: "Taken together, income",
+          topicLine: "Taken together, income, occupation",
+          items: [
+            { text: "inheritance of wealth", hint: "Thừa kế tài sản." },
+            { text: "although many people may not belive", hint: "Cụm trong bài (believe — giữ nguyên văn)." },
+            { text: "3", hint: "Số 3." },
+            { text: "people in thw middle class", hint: "Cụm trong bài (the — giữ nguyên văn)." },
+            { text: "unskilled workers", hint: "Lao động phổ thông." },
+            { text: "quite a few of them think that", hint: "Khá nhiều người cho rằng…" },
+            { text: "weak", hint: "Yếu." },
+            { text: "mostly", hint: "Phần lớn." },
+            { text: "the lower", hint: "Tầng thấp…" },
+            { text: "some people in the lower", hint: "Một số người ở tầng thấp…" }
+          ]
+        },
+        {
+          label: "Although America's immigration",
+          topicLine: "Although America's immigration",
+          items: [
+            { text: "leagl, temporary", hint: "Cụm trong bài (legal — giữ nguyên văn)." },
+            { text: "103000", hint: "Con số 103000." },
+            { text: "gap", hint: "Khoảng trống." },
+            { text: "the maximum number of", hint: "Số tối đa…" },
+            { text: "employers", hint: "Chủ lao động." },
+            { text: "they don't pay transport", hint: "Họ không trả tiền vận chuyển…" },
+            { text: "cricitized", hint: "Cụm trong bài (criticized — giữ nguyên văn)." },
+            { text: "it may bring about labour", hint: "Có thể mang lại lao động…" },
+            { text: "Agricltural workers", hint: "Cụm trong bài (Agricultural — giữ nguyên văn)." },
+            { text: "America's guest worker", hint: "Lao động khách của Mỹ…" }
+          ]
+        },
+        {
+          label: "Many people enjoy a cup of coffee",
+          topicLine: "Many people enjoy a cup of coffee",
+          items: [
+            { text: "coffee", hint: "Cà phê." },
+            { text: "arabian penisula", hint: "Bán đảo Ả Rập (giữ nguyên văn đề)." },
+            { text: "brazil", hint: "Brazil." },
+            { text: "delers", hint: "Người buôn (giữ nguyên văn đề)." },
+            { text: "p3", hint: "Đoạn 3." },
+            { text: "the coffee bean", hint: "Hạt cà phê." },
+            { text: "it is expensive to grow the coffee plants", hint: "Trồng cà phê tốn kém…" },
+            { text: "a comparsion between some", hint: "So sánh một số… (giữ nguyên văn đề)." },
+            { text: "coffe trees of the same tyoe produce", hint: "Cây cùng loại… (giữ nguyên văn đề)." },
+            { text: "the strory of coffee", hint: "Câu chuyện cà phê (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "The Olympic Games (2)",
+          topicLine: "The Olympic Games (2)",
+          items: [
+            { text: "they can become rich by", hint: "Có thể giàu nhờ…" },
+            { text: "jump high", hint: "Nhảy cao." },
+            { text: "he was the first champion", hint: "Nhà vô địch đầu tiên…" },
+            { text: "became an Olympic envent after", hint: "Trở thành môn Olympic sau… (giữ nguyên văn đề)." },
+            { text: "score more points", hint: "Ghi nhiều điểm hơn." },
+            { text: "it reintroduced the earch", hint: "Tái giới thiệu… (giữ nguyên văn đề)." },
+            { text: "get a trainer to guide you", hint: "Có HLV hướng dẫn…" },
+            { text: "the deathlon", hint: "Decathlon (giữ nguyên văn đề)." },
+            { text: "p3", hint: "Đoạn 3." },
+            { text: "present the different events of the", hint: "Trình bày các môn…" }
+          ]
+        },
+        {
+          label: "Many people to play",
+          topicLine: "Many people to play",
+          items: [
+            { text: "choosing a musical instrument to play", hint: "Chọn nhạc cụ…" },
+            { text: "saxophone", hint: "Kèn saxophone." },
+            { text: "piano", hint: "Đàn piano." },
+            { text: "you are less likely to play", hint: "Ít có khả năng chơi…" },
+            { text: "can be a drawback if you want to", hint: "Có thể bất lợi nếu…" },
+            { text: "are a good idea to", hint: "Là ý hay để…" },
+            { text: "may cost a little money", hint: "Có thể tốn ít tiền." },
+            { text: "bought", hint: "Mua." },
+            { text: "help you to make a right", hint: "Giúp quyết định đúng…" },
+            { text: "is giving advice on choosing musical", hint: "Khuyên chọn nhạc cụ…" }
+          ]
+        },
+        {
+          label: "Essential oils",
+          topicLine: "Essential oils",
+          items: [
+            { text: "the detrimental effect", hint: "Tác hại…" },
+            { text: "bee", hint: "Ong." },
+            { text: "toothbrushes", hint: "Bàn chải." },
+            { text: "menthol works on provoking", hint: "Menthol kích thích…" },
+            { text: "give an idea on", hint: "Gợi ý về…" },
+            { text: "sinusitis", hint: "Viêm xoang." },
+            { text: "placing menthol products", hint: "Đặt sản phẩm menthol…" },
+            { text: "blocking", hint: "Chặn." },
+            { text: "all essential products", hint: "Mọi sản phẩm…" },
+            { text: "menthol cigaratte smoker", hint: "Người hút thuốc… (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "The desire to eat",
+          topicLine: "The desire to eat",
+          items: [
+            { text: "overweight", hint: "Thừa cân." },
+            { text: "a personel choice that is controllalbe", hint: "Lựa chọn cá nhân… (giữ nguyên văn đề)." },
+            { text: "controlled by many different parts", hint: "Bị kiểm soát bởi nhiều bộ phận…" },
+            { text: "the brain's inability to decode", hint: "Não không giải mã…" },
+            { text: "cause them to override the feeling", hint: "Khiến lấn át cảm giác…" },
+            { text: "the maximum time of leaving subjects", hint: "Thời gian tối đa… (cụm trong đề)." },
+            { text: "normal", hint: "Bình thường." },
+            { text: "the increasing number of fat", hint: "Lượng mỡ tăng…" },
+            { text: "hypothalamus part", hint: "Vùng dưới đồi." },
+            { text: "making some progress but it", hint: "Có tiến bộ nhưng…" }
+          ]
+        },
+        {
+          label: "For people with well controlled",
+          topicLine: "For people with well controlled",
+          items: [
+            { text: "around 89%", hint: "Khoảng 89%." },
+            { text: "we cannot claim", hint: "Không thể khẳng định…" },
+            { text: "random", hint: "Ngẫu nhiên." },
+            { text: "they take a good", hint: "Họ có… tốt (cụm dở)." },
+            { text: "gender and risks of heart", hint: "Giới và nguy cơ tim…" },
+            { text: "forms of disease", hint: "Các dạng bệnh." },
+            { text: "the researchers did not know that some", hint: "Nghiên cứu không biết…" },
+            { text: "it found that people over 75 have", hint: "Phát hiện người trên 75…" },
+            { text: "D", hint: "Đáp án D." },
+            { text: "to report the findings of", hint: "Báo cáo kết quả…" }
+          ]
+        },
+        {
+          label: "For long a time",
+          topicLine: "For long a time",
+          items: [
+            { text: "The writer's feeling about goal setting", hint: "Cảm giác tác giả về đặt mục tiêu…" },
+            { text: "…", hint: "Ô trống mục 2 (theo đề)." },
+            { text: "Uninspired", hint: "Không hứng thú." },
+            { text: "Success", hint: "Thành công." },
+            { text: "Because it gave him  a valuable lesson", hint: "Vì bài học quý… (giữ nguyên văn đề)." },
+            { text: "[B]", hint: "Đáp án B." },
+            { text: "Seven years", hint: "Bảy năm." },
+            { text: "Paragraph 8,", hint: "Đoạn 8." },
+            { text: "To explain what setting goals actually means", hint: "Giải thích đặt mục tiêu là gì…" },
+            { text: "It's all in the process", hint: "Nằm ở quá trình…" }
+          ]
+        },
+        {
+          label: "Bangkok travel",
+          topicLine: "Bangkok travel",
+          items: [
+            { text: "General information of Bangkok", hint: "Thông tin tổng quan…" },
+            { text: "Overwhelmed", hint: "Choáng ngợp." },
+            { text: "The most crowed time with tourists", hint: "Lúc đông khách nhất… (giữ nguyên văn đề)." },
+            { text: "Because it has a lot of changels", hint: "Vì có nhiều kênh… (giữ nguyên văn đề)." },
+            { text: "Khao San Road", hint: "Đường Khao San." },
+            { text: "Chao Phraya River", hint: "Sông Chao Phraya." },
+            { text: "Look around", hint: "Nhìn quanh." },
+            { text: "Visit Wat Phra Kaew and Wat Pho", hint: "Thăm chùa… (cụm dở)." },
+            { text: "Car", hint: "Ô tô." },
+            { text: "Bangkok, destination guide", hint: "Bangkok — cẩm nang điểm đến." }
+          ]
+        },
+        {
+          label: "When he was younger",
+          topicLine: "When he was younger",
+          items: [
+            { text: "Thingking about _ diffrent perspective", hint: "Cụm trong bài (Thinking/different — giữ nguyên văn)." },
+            { text: "[22]", hint: "Tham chiếu [22] như đề." },
+            { text: "Comfortable", hint: "Thoải mái." },
+            { text: "Hangout in shopping centres", hint: "Đi chơi ở trung tâm mua sắm." },
+            { text: "Unethusiatic", hint: "Cụm trong bài (Unenthusiastic — giữ nguyên văn)." },
+            { text: "To emphasize _ parents said earlier choosen", hint: "Cụm có gạch dưới như đề." },
+            { text: "Work five days _ eight hours _ equipment defects", hint: "Ba cụm nối bằng gạch dưới." },
+            { text: "It's challenging _ several tasks and skill", hint: "Cụm có gạch dưới như đề." },
+            { text: "Younger Singaporeans", hint: "Người Singapore trẻ." },
+            { text: "[D]", hint: "Đáp án D." }
+          ]
+        },
+        {
+          label: "Sophie Sarin's living room",
+          topicLine: "Sophie Sarin's living room",
+          items: [
+            { text: "Has two main colours in it", hint: "Hai màu chính…" },
+            { text: "Is meant to be used as well as to look nice", hint: "Vừa dùng vừa đẹp…" },
+            { text: "Sophie sometimes _ to another room", hint: "Sophie đôi khi… (gạch dưới)." },
+            { text: "Is a nice room to be in the carly everning", hint: "Phòng đẹp buổi tối… (giữ nguyên văn đề)." },
+            { text: "The area was not very nice", hint: "Khu vực không đẹp." },
+            { text: "Slowly renovated the house", hint: "Sửa nhà dần." },
+            { text: "Respect", hint: "Tôn trọng." },
+            { text: "John Anderson", hint: "Tên riêng." },
+            { text: "John told her keep the decoration simple", hint: "John bảo trang trí đơn giản…" },
+            { text: "She did most of it herself to save money", hint: "Tự làm để tiết kiệm…" }
+          ]
+        },
+        {
+          label: "The livelihood",
+          topicLine: "The livelihood",
+          items: [
+            { text: "How oranisms_to invaders", hint: "Sinh vật… xâm nhập (giữ nguyên văn đề)." },
+            { text: "Complex", hint: "Phức tạp." },
+            { text: "A large number", hint: "Số lượng lớn." },
+            { text: "fight off other organisms", hint: "Chống lại sinh vật khác." },
+            { text: "differ", hint: "Khác biệt." },
+            { text: "Transplants", hint: "Ghép tạng." },
+            { text: "Being treated as an invader", hint: "Bị coi là xâm nhập…" },
+            { text: "weaken their inmune system", hint: "Làm yếu miễn dịch… (giữ nguyên văn đề)." },
+            { text: "nutrients (line14)", hint: "Dinh dưỡng — dòng 14." },
+            { text: "how the inmune system_off foreign cell", hint: "Miễn dịch… tế bào lạ (giữ nguyên văn đề)." }
+          ]
+        },
+        {
+          label: "Travel can be",
+          topicLine: "Travel can be",
+          items: [
+            { text: "to recommend Southeast Asian", hint: "Giới thiệu Đông Nam Á…" },
+            { text: "Offers children an opportunity", hint: "Mang đến cơ hội cho trẻ…" },
+            { text: "They normally show", hint: "Họ thường cho xem…" },
+            { text: "Animals", hint: "Động vật." },
+            { text: "Give baths to elephats", hint: "Tắm cho voi… (giữ nguyên văn đề)." },
+            { text: "Take baby turles", hint: "Bắt rùa con… (giữ nguyên văn đề)." },
+            { text: "Khao Lak", hint: "Khao Lak." },
+            { text: "Unusual", hint: "Khác thường." },
+            { text: "Southeast Asian culture", hint: "Văn hóa Đông Nam Á." },
+            { text: "Friendly", hint: "Thân thiện." }
+          ]
+        },
+        {
+          label: "A great deal can be",
+          topicLine: "A great deal can be",
+          items: [
+            { text: "the analsis", hint: "Phân tích (giữ nguyên văn đề)." },
+            { text: "Extraodinary", hint: "Phi thường (giữ nguyên văn đề)." },
+            { text: "analyzing nearly", hint: "Phân tích gần như…" },
+            { text: "suitable condition", hint: "Điều kiện thích hợp." },
+            { text: "the number of toes", hint: "Số ngón chân." },
+            { text: "applied", hint: "Áp dụng." },
+            { text: "steps taken", hint: "Các bước đã làm." },
+            { text: "to give an example", hint: "Để ví dụ." },
+            { text: "they are of more recent", hint: "Gần đây hơn…" },
+            { text: "arch", hint: "Vòm." }
+          ]
+        },
+        {
+          label: "As health care costs",
+          topicLine: "As health care costs",
+          items: [
+            { text: "Medical costs", hint: "Chi phí y tế." },
+            { text: "Basis", hint: "Cơ sở." },
+            { text: "It constantly", hint: "Nó liên tục…" },
+            { text: "Exclusively", hint: "Độc quyền." },
+            { text: "is a benefical", hint: "Có lợi… (giữ nguyên văn đề)." },
+            { text: "the ear", hint: "Tai." },
+            { text: "the reaction", hint: "Phản ứng." },
+            { text: "two forms of", hint: "Hai dạng…" },
+            { text: "Ear acupuncture", hint: "Châm cứu tai." },
+            { text: "they treat the source", hint: "Điều trị tận gốc…" }
+          ]
+        }
+      ];
+
+      var EXTERNAL_WRONG = [
+        "Ontario", "Manitoba", "British Columbia", "Quebec",
+        "iceberg", "permafrost", "snowfall", "avalanche",
+        "They shrink", "They retreat", "They fracture", "They calve",
+        "moving south", "rising slowly", "steady warming", "rapid melting",
+        "polar bears", "sea ice extent", "ocean currents", "wind patterns",
+        "continental shelf", "fjord", "Greenland", "Antarctica",
+        "thick fog", "heavy rainfall", "dry climate", "albedo change",
+        "fossil fuel", "bedrock", "sediment", "volcanic rock",
+        "very tiny", "enormous pressure", "local species", "global average",
+        "floating ice", "coastal storm", "tidal wave", "salt water",
+        "There alike", "They ignore", "spreading out", "covering up",
+        "bebop", "swing era", "Duke Ellington", "saxophone solo",
+        "Louis Armstrong", "sheet music", "recording studio",
+        "blues scale", "syncopation", "big band", "vinyl records",
+        "prime time", "scripted series", "talk show host", "ratings war",
+        "documentary film", "sitcom laugh track", "streaming platform",
+        "confessional booth", "elimination round", "celebrity gossip",
+        "population boom", "birth rate", "migration wave", "census data",
+        "urban density", "rural decline", "housing crisis", "commute time",
+        "smartphone addiction", "battery life", "wifi signal", "app store",
+        "software update", "user interface", "cloud storage", "data breach",
+        "invisible hand", "market forces", "supply chain", "retail price",
+        "They sell it", "We avoid that", "She writes code", "He fixed that",
+        "cool jazz", "modal harmony", "walking bass line", "chorus structure",
+        "antibiotic cream", "surgical drain", "patient consent", "wound dressing",
+        "sterile gauze", "larval stage", "pupal form", "compound eyes",
+        "folklore origin", "superstition", "placebo response", "double-blind trial",
+        "ornithology lab", "migration route", "roosting site", "wing span",
+        "plumage color", "beak curvature", "flock dynamics", "avian flu",
+        "predator escape", "ground nesting", "seed dispersal", "canopy layer",
+        "zoning laws", "infrastructure cost", "water supply grid", "public transit",
+        "demographic shift", "suburban sprawl", "skyscraper cluster", "river delta",
+        "neonatal care", "cognitive test", "memory recall", "reading speed",
+        "manuscript archive", "royal charter", "printing press era", "ink stain",
+        "postal route", "diplomatic letter", "court historian", "marginal note",
+        "refrigerated truck", "supply chain cold", "grain silo", "salt preservation",
+        "glass jar seal", "factory output", "export quota", "trade embargo",
+        "neonatal reflex", "vocabulary burst", "phoneme awareness", "syntax error",
+        "fossil record gap", "radiometric dating", "sedimentary layer", "amber inclusion",
+        "laparoscopic tool", "anesthesia drip", "suture thread", "scalpel blade",
+        "textile mill", "spinning jenny", "export cotton", "loom shuttle",
+        "herbal infusion", "placebo sugar", "toxin buildup", "liver enzyme",
+        "atmospheric carbon", "ocean acidify", "habitat corridor", "keystone predator",
+        "Esperanto club", "constructed language", "universal grammar", "Romance roots",
+        "circumpolar bear", "Arctic fox den", "permafrost thaw", "lichen carpet",
+        "museum curator", "decorative arts", "American wing", "period room",
+        "comic strip panel", "newsprint quality", "Sunday supplement", "panel layout",
+        "latent variable", "tropical cyclone", "hadley cell", "coriolis effect",
+        "hominin lineage", "stone tool flake", "cranial capacity", "bipedal gait",
+        "Nobel estate", "Stockholm ceremony", "prize medallion", "testament clause",
+        "pedagogy debate", "hidden curriculum", "lifelong learning", "credentialism",
+        "suffrage march", "women's rights bill", "parliamentary reform", "civic duty",
+        "antebellum mansion", "colonial revival", "vernacular porch", "column order",
+        "Teotihuacan pyramid", "mesoamerican trade", "obsidian blade", "jade mask",
+        "CRT phosphor", "broadcast spectrum", "VHF allocation", "color burst signal",
+        "reindeer sleigh", "winter solstice", "gift giving custom", "nativity scene",
+        "lightning rod", "cumulonimbus top", "downdraft burst", "hail core",
+        "urban annexation", "census tract", "metropolitan ring", "zoning board",
+        "stromatolite layer", "RNA world", "oxygen catastrophe", "cambrian explosion",
+        "photochemical smog", "NOx emission", "temperature inversion", "brown haze"
+      ];
+
+      var MARATHON_LEN = 10;
+
+      var state = {
+        topicIndex: 0,
+        pickerReady: false,
+        order: [],
+        index: 0,
+        correct: 0,
+        answered: false,
+        marathon: false,
+        marathonQueue: [],
+        marathonSlot: 0,
+        marathonStats: [],
+        marathonStartIndex: 0,
+        marathonBlockIndex: 0,
+        pendingMarathonRetry: false
+      };
+
+      function $(id) { return document.getElementById(id); }
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function getItems() {
+        return TOPICS[state.topicIndex].items;
+      }
+
+      function getTopicLine() {
+        return TOPICS[state.topicIndex].topicLine;
+      }
+
+      /** Hiển thị "Chủ đề 1", "Chủ đề 2", … theo thứ tự trong danh sách (không phụ thuộc field label trong dữ liệu). */
+      function getTopicOrdinalLabel() {
+        return "Chủ đề " + (state.topicIndex + 1);
+      }
+
+      function getTopicBannerText() {
+        return getTopicOrdinalLabel() + " — " + getTopicLine();
+      }
+
+      /** blockIndex 0 → chủ đề 1…10, 1 → 11…20, … (chuỗi cuối có thể ngắn hơn). */
+      function buildMarathonQueueFromBlock(blockIndex) {
+        var n = TOPICS.length;
+        var start = blockIndex * MARATHON_LEN;
+        if (start >= n) return [];
+        var end = Math.min(start + MARATHON_LEN, n);
+        var q = [];
+        for (var i = start; i < end; i++) {
+          q.push(i);
+        }
+        return q;
+      }
+
+      function initMarathonBlockSelect() {
+        var sel = $("marathon-block-select");
+        if (!sel || sel.dataset.ready === "1") return;
+        sel.dataset.ready = "1";
+        var n = TOPICS.length;
+        var blocks = Math.ceil(n / MARATHON_LEN);
+        for (var b = 0; b < blocks; b++) {
+          var startOrd = b * MARATHON_LEN + 1;
+          var endOrd = Math.min((b + 1) * MARATHON_LEN, n);
+          var opt = document.createElement("option");
+          opt.value = String(b);
+          opt.textContent = "Chủ đề " + startOrd + "–" + endOrd;
+          sel.appendChild(opt);
+        }
+      }
+
+      function syncMarathonBlockSelectToTopicIndex(topicIdx) {
+        initMarathonBlockSelect();
+        var sel = $("marathon-block-select");
+        if (!sel || !sel.options.length) return;
+        var blockIdx = Math.floor(topicIdx / MARATHON_LEN);
+        if (blockIdx >= sel.options.length) blockIdx = sel.options.length - 1;
+        sel.value = String(blockIdx);
+      }
+
+      function updateMarathonQuizUI() {
+        var row = $("marathon-quiz-row");
+        var exitBtn = $("btn-exit-marathon");
+        if (state.marathon) {
+          row.classList.remove("hidden");
+          $("marathon-cur").textContent = String(state.marathonSlot + 1);
+          $("marathon-total").textContent = String(state.marathonQueue.length);
+          exitBtn.classList.remove("hidden");
+        } else {
+          row.classList.add("hidden");
+          exitBtn.classList.add("hidden");
+        }
+      }
+
+      function startMarathon() {
+        var sel = $("marathon-block-select");
+        var blockIndex = sel ? parseInt(sel.value, 10) : 0;
+        if (isNaN(blockIndex) || blockIndex < 0) blockIndex = 0;
+        var queue = buildMarathonQueueFromBlock(blockIndex);
+        if (!queue.length) return;
+        state.marathon = true;
+        state.marathonBlockIndex = blockIndex;
+        state.marathonStartIndex = queue[0];
+        state.marathonQueue = queue;
+        state.marathonSlot = 0;
+        state.marathonStats = [];
+        state.topicIndex = queue[0];
+        startRound();
+      }
+
+      function showMarathonResult() {
+        $("screen-quiz").classList.add("hidden");
+        $("screen-result").classList.remove("hidden");
+        var sumCorrect = 0;
+        var sumTotal = 0;
+        state.marathonStats.forEach(function (s) {
+          sumCorrect += s.correct;
+          sumTotal += s.total;
+        });
+        var pct = sumTotal ? Math.round((sumCorrect / sumTotal) * 100) : 0;
+        $("final-pct").textContent = pct + "%";
+        if (pct >= 90) $("final-msg").textContent = "Rất tốt — bạn làm rất tốt cả chuỗi!";
+        else if (pct >= 70) $("final-msg").textContent = "Khá ổn — ôn thêm các đề yếu.";
+        else $("final-msg").textContent = "Cứ luyện thêm chuỗi này để nhớ lâu hơn.";
+        var firstOrd = state.marathonQueue[0] + 1;
+        var lastOrd = state.marathonQueue[state.marathonQueue.length - 1] + 1;
+        $("ref-topic").textContent = "Chuỗi Chủ đề " + firstOrd + "–" + lastOrd + " — " + sumCorrect + "/" + sumTotal + " câu đúng";
+        $("ref-list-label").textContent = "Chi tiết từng đề:";
+        var ol = $("ref-list");
+        ol.innerHTML = "";
+        state.marathonStats.forEach(function (s, i) {
+          var li = document.createElement("li");
+          var t = TOPICS[s.topicIndex];
+          var p = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+          li.textContent = (i + 1) + ". Chủ đề " + (s.topicIndex + 1) + " — " + t.topicLine + " → " + s.correct + "/" + s.total + " (" + p + "%)";
+          ol.appendChild(li);
+        });
+        $("btn-next-topic").classList.add("hidden");
+        $("btn-again").textContent = "Làm lại chuỗi này";
+        state.pendingMarathonRetry = true;
+        updateMarathonQuizUI();
+      }
+
+      function allKeywordsBanned() {
+        var s = {};
+        TOPICS.forEach(function (topic) {
+          topic.items.forEach(function (it) {
+            s[it.text.toLowerCase()] = true;
+          });
+        });
+        return s;
+      }
+
+      function buildOptions(correctIdx) {
+        var items = getItems();
+        var correctText = items[correctIdx].text;
+        var banned = allKeywordsBanned();
+        var pool = EXTERNAL_WRONG.filter(function (t) {
+          return !banned[t.toLowerCase()] && t.toLowerCase() !== correctText.toLowerCase();
+        });
+        shuffle(pool);
+        var picks = [];
+        var seen = {};
+        for (var p = 0; p < pool.length && picks.length < 3; p++) {
+          var w = pool[p];
+          var k = w.toLowerCase();
+          if (!seen[k]) {
+            seen[k] = true;
+            picks.push(w);
+          }
+        }
+        var opts = picks.map(function (text) {
+          return { text: text, isCorrect: false };
+        });
+        opts.push({ text: correctText, isCorrect: true });
+        return shuffle(opts);
+      }
+
+      function syncTopicPickerSelection() {
+        initTopicPicker();
+        var host = $("topic-picker");
+        host.querySelectorAll(".topic-pick").forEach(function (el, idx) {
+          el.classList.toggle("selected", idx === state.topicIndex);
+        });
+        $("total-count").textContent = String(TOPICS[state.topicIndex].items.length);
+      }
+
+      function initTopicPicker() {
+        if (state.pickerReady) return;
+        state.pickerReady = true;
+        var host = $("topic-picker");
+        TOPICS.forEach(function (t, idx) {
+          var b = document.createElement("button");
+          b.type = "button";
+          b.className = "topic-pick" + (idx === 0 ? " selected" : "");
+          var title = document.createElement("span");
+          title.className = "tp-title";
+          title.textContent = "Chủ đề " + (idx + 1);
+          var line = document.createElement("span");
+          line.className = "tp-line";
+          line.textContent = t.topicLine;
+          b.appendChild(title);
+          b.appendChild(line);
+          b.addEventListener("click", function () {
+            host.querySelectorAll(".topic-pick").forEach(function (el) {
+              el.classList.remove("selected");
+            });
+            b.classList.add("selected");
+            state.topicIndex = idx;
+            $("total-count").textContent = String(t.items.length);
+            syncMarathonBlockSelectToTopicIndex(idx);
+          });
+          b.addEventListener("dblclick", function (e) {
+            e.preventDefault();
+            host.querySelectorAll(".topic-pick").forEach(function (el) {
+              el.classList.remove("selected");
+            });
+            b.classList.add("selected");
+            state.topicIndex = idx;
+            state.marathon = false;
+            $("total-count").textContent = String(t.items.length);
+            syncMarathonBlockSelectToTopicIndex(idx);
+            startRound();
+          });
+          host.appendChild(b);
+        });
+      }
+
+      function showStart() {
+        state.marathon = false;
+        state.marathonQueue = [];
+        state.marathonSlot = 0;
+        state.marathonStats = [];
+        state.pendingMarathonRetry = false;
+        initTopicPicker();
+        initMarathonBlockSelect();
+        $("screen-start").classList.remove("hidden");
+        $("screen-quiz").classList.add("hidden");
+        $("screen-result").classList.add("hidden");
+        $("total-count").textContent = String(TOPICS[state.topicIndex].items.length);
+        $("btn-again").textContent = "Làm lại topic";
+        syncTopicPickerSelection();
+        syncMarathonBlockSelectToTopicIndex(state.topicIndex);
+        updateMarathonQuizUI();
+      }
+
+      function showResult() {
+        $("screen-quiz").classList.add("hidden");
+        $("screen-result").classList.remove("hidden");
+        $("btn-again").textContent = "Làm lại topic";
+        state.pendingMarathonRetry = false;
+        $("ref-list-label").textContent = "Từ khóa:";
+        var total = state.order.length;
+        var pct = total ? Math.round((state.correct / total) * 100) : 0;
+        $("final-pct").textContent = pct + "%";
+        if (pct >= 90) $("final-msg").textContent = "Rất tốt — bạn đã nhớ gần hết!";
+        else if (pct >= 70) $("final-msg").textContent = "Khá tốt — ôn thêm vài cụm là ổn.";
+        else $("final-msg").textContent = "Cứ làm lại vài lượt để nhớ lâu hơn.";
+        var t = TOPICS[state.topicIndex];
+        $("ref-topic").textContent = getTopicBannerText();
+        var ol = $("ref-list");
+        ol.innerHTML = "";
+        t.items.forEach(function (row, i) {
+          var li = document.createElement("li");
+          li.textContent = (i + 1) + ". " + row.text;
+          ol.appendChild(li);
+        });
+        var nextTopicBtn = $("btn-next-topic");
+        if (state.topicIndex < TOPICS.length - 1) {
+          var nextT = TOPICS[state.topicIndex + 1];
+          nextTopicBtn.classList.remove("hidden");
+          nextTopicBtn.title = "Chuyển sang Chủ đề " + (state.topicIndex + 2) + " — " + nextT.topicLine;
+        } else {
+          nextTopicBtn.classList.add("hidden");
+        }
+      }
+
+      function renderQuestion() {
+        var items = getItems();
+        var qi = state.index;
+        var total = state.order.length;
+        $("cur").textContent = String(qi + 1);
+        $("max").textContent = String(total);
+        $("bar-fill").style.width = ((qi / total) * 100) + "%";
+        $("score").textContent = String(state.correct);
+        $("next-row").classList.add("hidden");
+
+        var correctIdx = state.order[qi];
+        var options = buildOptions(correctIdx);
+
+        $("q-hint").textContent = items[correctIdx].hint;
+
+        var container = $("options");
+        container.innerHTML = "";
+        state.answered = false;
+
+        options.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "opt";
+          btn.textContent = opt.text;
+          btn.dataset.correct = opt.isCorrect ? "1" : "0";
+          btn.addEventListener("click", function () {
+            if (state.answered) return;
+            state.answered = true;
+            var isRight = opt.isCorrect;
+            if (isRight) state.correct++;
+            $("score").textContent = String(state.correct);
+
+            var buttons = container.querySelectorAll("button.opt");
+            for (var b = 0; b < buttons.length; b++) {
+              buttons[b].disabled = true;
+              if (buttons[b].dataset.correct === "1") buttons[b].classList.add("correct");
+              else if (buttons[b] === btn && !isRight) buttons[b].classList.add("wrong");
+            }
+            $("next-row").classList.remove("hidden");
+          });
+          container.appendChild(btn);
+        });
+      }
+
+      function startRound() {
+        var items = getItems();
+        var indices = items.map(function (_, i) { return i; });
+        shuffle(indices);
+        state.order = indices.slice(0, items.length);
+        state.index = 0;
+        state.correct = 0;
+        $("screen-start").classList.add("hidden");
+        $("screen-result").classList.add("hidden");
+        $("screen-quiz").classList.remove("hidden");
+        $("topic-quiz-text").textContent = getTopicBannerText();
+        updateMarathonQuizUI();
+        renderQuestion();
+      }
+
+      function nextQuestion() {
+        state.index++;
+        if (state.index >= state.order.length) {
+          $("bar-fill").style.width = "100%";
+          if (state.marathon) {
+            state.marathonStats.push({
+              topicIndex: state.topicIndex,
+              correct: state.correct,
+              total: state.order.length
+            });
+            state.marathonSlot++;
+            if (state.marathonSlot < state.marathonQueue.length) {
+              state.topicIndex = state.marathonQueue[state.marathonSlot];
+              startRound();
+              return;
+            }
+            state.marathon = false;
+            showMarathonResult();
+            return;
+          }
+          showResult();
+          return;
+        }
+        renderQuestion();
+      }
+
+      $("btn-start").addEventListener("click", function () {
+        state.marathon = false;
+        startRound();
+      });
+      $("btn-start-marathon").addEventListener("click", startMarathon);
+      $("btn-next").addEventListener("click", nextQuestion);
+      $("btn-restart-topic").addEventListener("click", function () {
+        if (!window.confirm("Làm lại topic này từ đầu? Tiến độ câu hiện tại sẽ bị xóa.")) return;
+        startRound();
+      });
+      $("btn-again").addEventListener("click", function () {
+        $("screen-result").classList.add("hidden");
+        if (state.pendingMarathonRetry) {
+          state.pendingMarathonRetry = false;
+          var msel = $("marathon-block-select");
+          if (msel) msel.value = String(state.marathonBlockIndex);
+          startMarathon();
+          return;
+        }
+        startRound();
+      });
+      $("btn-exit-marathon").addEventListener("click", function () {
+        if (!window.confirm("Thoát chuỗi marathon? Tiến độ chuỗi sẽ mất.")) return;
+        state.marathon = false;
+        showStart();
+      });
+      $("btn-other-topic").addEventListener("click", function () {
+        $("screen-result").classList.add("hidden");
+        showStart();
+      });
+      $("btn-next-topic").addEventListener("click", function () {
+        if (state.topicIndex >= TOPICS.length - 1) return;
+        state.topicIndex++;
+        syncTopicPickerSelection();
+        $("screen-result").classList.add("hidden");
+        startRound();
+      });
+
+      showStart();
+    })();
+  </script>
+</body>
+</html>
